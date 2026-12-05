@@ -30,21 +30,17 @@ Resultado real obtido: portas abertas incluindo FTP (2121 - ProFTPD 1.3.1), SMB 
 ## 📁 2. Wordlists
 
 `wordlists/usuarios.txt`
-```
 msfadmin
 admin
 root
 user
-```
 
 `wordlists/senhas.txt`
-```
 123456
 msfadmin
 password
 toor
 admin123
-```
 
 ## 🐚 3. Ataque de Força Bruta em FTP
 
@@ -106,7 +102,16 @@ medusa -h 192.168.56.101 -U usuarios.txt -p senha123 -M smbnt
 | SMB - Enumeração | — | — | ✅ Usuários expostos (enum4linux) |
 | SMB - Password Spraying | msfadmin/admin/root/user | senha123 | ❌ Sem sucesso (senha incorreta) |
 
-(Capturas de tela em `/images`)
+**Evidências:**
+
+![Nmap scan](01-nmap-scan.png)
+![FTP - Medusa encontrou credencial](02-ftp-medusa-success.png)
+![FTP - validação manual do login](03-ftp-validacao-login.png)
+![Ajuda do módulo web-form do Medusa](04-medusa-web-form-help.png)
+![DVWA - Medusa encontrou credencial](05-dvwa-medusa-success.png)
+![SMB - enumeração de usuários](06-smb-enum4linux.png)
+![SMB - comando de password spraying](07-smb-spray-comando.png)
+![SMB - resultado do password spraying](08-smb-spray-resultado.png)
 
 ## 🛡️ Mitigações
 
